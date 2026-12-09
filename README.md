@@ -18,7 +18,7 @@ Watches Immich albums and emails new photos to Nixplay frames.
 | `immich2nixplay.py` | The service |
 | `config/config.example.yaml` | Copy to `config/config.yaml` and edit |
 | `.env.example` | Copy to `.env`; holds the Immich API key and SMTP password |
-| `docker-compose.yml` | Local test: service + Mailpit fake mail server |
+| `docker-compose.yml` | Local test: builds from source, plus Mailpit fake mail server (for real use see [Deploying with Docker Compose](#deploying-with-docker-compose)) |
 | `Dockerfile` | Container image |
 | `unraid/immich2nixplay.xml` | Unraid Docker template |
 
@@ -48,6 +48,43 @@ With `backfill: true` it will resend that frame's whole album (still limited by 
 GitHub Actions ([.github/workflows/docker.yml](.github/workflows/docker.yml)) builds the image
 on every push to `main` and publishes it as `ghcr.io/dpeart/immich2nixplay:latest`.
 Pushing a tag such as `v1.0.0` also publishes `:1.0.0`.
+
+## Deploying with Docker Compose
+
+For any Docker host. This uses the published image; the `docker-compose.yml` in this repo is
+only for local testing (it builds from source and adds Mailpit).
+
+1. Make a folder with this layout:
+   ```
+   immich2nixplay/
+   ├── docker-compose.yml
+   ├── .env                  # from .env.example
+   └── config/
+       ├── config.yaml       # from config/config.example.yaml
+       └── state.json        # only if moving from another machine
+   ```
+2. `docker-compose.yml`:
+   ```yaml
+   services:
+     immich2nixplay:
+       image: ghcr.io/dpeart/immich2nixplay:latest
+       container_name: immich2nixplay
+       restart: unless-stopped
+       env_file: .env          # IMMICH_API_KEY, SMTP_PASSWORD
+       environment:
+         TZ: America/New_York  # log timestamps
+       volumes:
+         - ./config:/config    # config.yaml and state.json
+   ```
+3. Set `smtp` in `config/config.yaml` to your real mail server, then:
+   ```bash
+   docker compose run --rm immich2nixplay --list-albums   # find album IDs
+   docker compose run --rm immich2nixplay --dry-run       # check what would be sent
+   docker compose up -d                                   # start
+   docker compose logs -f                                 # watch the log
+   ```
+
+**Updating:** `docker compose pull && docker compose up -d`.
 
 ## Deploying to Unraid
 
