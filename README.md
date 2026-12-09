@@ -21,6 +21,7 @@ Watches Immich albums and emails new photos to Nixplay frames.
 | `docker-compose.yml` | Local test: builds from source, plus Mailpit fake mail server (for real use see [Deploying with Docker Compose](#deploying-with-docker-compose)) |
 | `Dockerfile` | Container image |
 | `unraid/immich2nixplay.xml` | Unraid Docker template |
+| `unraid/icon.png` | Icon shown on Unraid's Docker tab |
 
 ## Commands
 
@@ -95,7 +96,6 @@ only for local testing (it builds from source and adds Mailpit).
    wget -O /boot/config/plugins/dockerMan/templates-user/my-immich2nixplay.xml \
      https://raw.githubusercontent.com/dpeart/immich2nixplay/main/unraid/immich2nixplay.xml
    ```
-   (If the repository is private, copy `unraid/immich2nixplay.xml` there by hand instead.)
 2. Docker tab -> Add Container -> Template: `immich2nixplay`. Fill in the Immich API key and
    SMTP password, then Apply.
 3. Check the container's log: it should say `state at /config/state.json` and start checking.

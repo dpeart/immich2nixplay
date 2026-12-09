@@ -7,6 +7,7 @@
   <Support>https://github.com/dpeart/immich2nixplay/issues</Support>
   <Project>https://github.com/dpeart/immich2nixplay</Project>
   <TemplateURL>https://raw.githubusercontent.com/dpeart/immich2nixplay/main/unraid/immich2nixplay.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/dpeart/immich2nixplay/main/unraid/icon.png</Icon>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
