@@ -1,0 +1,25 @@
+# Local test setup for WSL: the service plus Mailpit, a fake mail server.
+# Emails are caught by Mailpit and shown at http://localhost:8025 - nothing reaches Nixplay.
+#
+#   docker compose up --build
+#
+# In config/config.yaml set smtp.host to "mailpit", port 1025, security none.
+
+services:
+  immich2nixplay:
+    build: .
+    container_name: immich2nixplay
+    volumes:
+      - ./config:/config
+    env_file:
+      - .env
+    depends_on:
+      - mailpit
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: mailpit
+    ports:
+      - "8025:8025"   # web inbox
+      - "1025:1025"   # SMTP

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>immich2nixplay</Name>
+  <!-- Published by GitHub Actions on every push to main -->
+  <Repository>ghcr.io/dpeart/immich2nixplay:latest</Repository>
+  <Registry>https://github.com/dpeart/immich2nixplay/pkgs/container/immich2nixplay</Registry>
+  <Support>https://github.com/dpeart/immich2nixplay/issues</Support>
+  <Project>https://github.com/dpeart/immich2nixplay</Project>
+  <TemplateURL>https://raw.githubusercontent.com/dpeart/immich2nixplay/main/unraid/immich2nixplay.xml</TemplateURL>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Overview>Watches Immich albums and emails new photos to Nixplay frames. Edit /config/config.yaml in appdata.</Overview>
+  <Category>Tools:</Category>
+  <ExtraParams>--user 99:100 --restart unless-stopped</ExtraParams>
+  <Config Name="Config folder" Target="/config" Default="/mnt/user/appdata/immich2nixplay" Mode="rw" Description="Holds config.yaml and state.json" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/immich2nixplay</Config>
+  <Config Name="Immich API key" Target="IMMICH_API_KEY" Default="" Mode="" Description="Referenced in config.yaml as ${IMMICH_API_KEY}" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="SMTP password" Target="SMTP_PASSWORD" Default="" Mode="" Description="Referenced in config.yaml as ${SMTP_PASSWORD} (e.g. a Gmail App Password)" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Timezone" Target="TZ" Default="America/New_York" Mode="" Description="Log timestamps" Type="Variable" Display="advanced" Required="false" Mask="false">America/New_York</Config>
+</Container>

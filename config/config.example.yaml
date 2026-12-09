@@ -1,0 +1,60 @@
+# immich2nixplay configuration
+# Copy this file to config.yaml and fill it in.
+# Anything written as ${NAME} is read from an environment variable,
+# so passwords and keys don't have to live in this file.
+
+immich:
+  # Your Immich server address (with port). /api is added automatically.
+  url: http://192.168.10.50:2283
+  # Immich -> Account Settings -> API Keys. Permissions needed:
+  #   album.read, asset.read, asset.view (and asset.download if source: original)
+  api_key: ${IMMICH_API_KEY}
+
+smtp:
+  # --- Local testing with Mailpit (nothing leaves your PC) ---
+  host: localhost        # use "mailpit" when running with docker compose
+  port: 1025
+  security: none         # starttls | ssl | none
+
+  # --- Real sending, e.g. Gmail with an App Password ---
+  # host: smtp.gmail.com
+  # port: 587
+  # security: starttls
+  # user: you@gmail.com
+  # password: ${SMTP_PASSWORD}
+
+  from: you@gmail.com    # Add this address as an approved sender in each Nixplay account
+  subject: Photo from Immich
+
+# How often to check Immich for new photos.
+interval_minutes: 10
+
+# Settings every frame gets unless it overrides them.
+defaults:
+  backfill: false          # false: photos already in an album when first seen are NOT sent
+  max_per_run: 20          # most photos sent to one frame per check
+  photos_per_email: 1      # attachments per email
+  max_dimension: 1920      # longest side in pixels (keeps Nixplay storage use down)
+  jpeg_quality: 85
+  source: preview          # preview (Immich's JPEG preview) or original
+  send_delay_seconds: 5    # pause between emails
+
+# One entry per Nixplay frame.
+# Find album IDs with:  python immich2nixplay.py --config config.yaml --list-albums
+frames:
+  - name: mine
+    album_id: 00000000-0000-0000-0000-000000000001
+    email: yourname@mynixplay.com
+
+  - name: mom
+    album_id: 00000000-0000-0000-0000-000000000002
+    email: mom@mynixplay.com
+    backfill: true           # send everything already in her album
+
+  - name: brother
+    # A frame can draw from several albums; a photo in both is sent once.
+    album_ids:
+      - 00000000-0000-0000-0000-000000000003
+      - 00000000-0000-0000-0000-000000000004
+    email: brother@mynixplay.com
+    enabled: false           # set to true when ready
